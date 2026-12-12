@@ -59,7 +59,7 @@ cp "$ARCHIVE" "$2"
             shutil.copytree(self.host, distribution)
         (distribution / 'discord.png').write_text('official icon')
         bootstrap = distribution / 'updater_bootstrap'
-        # Model the current official --help contract, not an invented CLI option.
+        # Model launcher 1.0.174: --no-gui ROOT stable, default app distribution.
         bootstrap.write_text('''#!/usr/bin/python3
 import json
 import os
@@ -69,7 +69,10 @@ import sys
 if sys.argv[1] != '--no-gui':
     print(f"error: Found argument '{sys.argv[1]}' which wasn't expected, or isn't valid in this context", file=sys.stderr)
     sys.exit(1)
-assert sys.argv[3:] == ['stable', 'https://updates.discord.com/']
+if len(sys.argv) > 4:
+    print(f"error: Found argument '{sys.argv[4]}' which wasn't expected, or isn't valid in this context", file=sys.stderr)
+    sys.exit(1)
+assert sys.argv[3:] == ['stable']
 root = Path(sys.argv[2])
 assert os.environ['HOME'] == str(root.parent / 'home')
 assert os.environ['XDG_CONFIG_HOME'] == str(root.parent / 'home/.config')
@@ -115,6 +118,7 @@ print('app-1.0.170')
         self.assert_installed()
         arguments = json.loads((self.root / 'bootstrap-call').read_text())
         self.assertEqual(arguments[0], '--no-gui')
+        self.assertEqual(arguments[2:], ['stable'])
         self.assertFalse(Path(arguments[1]).parent.exists(), 'Temporary build profile must be cleaned up')
         installed = self.usr / 'share/quantix-os/discord-installer.db'
         with sqlite3.connect(installed) as database:

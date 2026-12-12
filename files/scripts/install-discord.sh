@@ -15,7 +15,7 @@ if [[ -x "$client/updater_bootstrap" && ! -x "$client/Discord" ]]; then
   install -d "$workdir/client" "$workdir/home"
   app_dir="$(HOME="$workdir/home" XDG_CONFIG_HOME="$workdir/home/.config" \
     timeout 600 "$client/updater_bootstrap" --no-gui "$workdir/client" \
-    stable https://updates.discord.com/)"
+    stable)"
   client="$workdir/client/$app_dir"
 fi
 test -x "$client/Discord"
