@@ -54,7 +54,7 @@ Image build-time configuration is written to `/etc`, as required by BlueBuild/bo
 
 Existing users migrate on their next graphical login; fresh users receive the same setup. There are no automatic backups, and subsequent personal changes are not reset at login. Increment `revision` only when deliberately rolling out another migration. Mouse back/forward buttons retain their normal behavior. Dracula assets still need real files; preferences no longer live in those file overrides. The login screen uses Bazzite's current Plasma Login Manager with the Dracula palette and wallpaper, not the obsolete SDDM overrides.
 
-Brave is installed from its official stable RPM repository and becomes the default browser during migration. Zen is no longer installed by the image; existing browser profile data is not deleted.
+Brave is installed from its official stable RPM repository and becomes the default browser during migration. Zen is no longer installed by the image; existing browser profile data is not deleted. BlueBuild's v2 Flatpak module does not automatically uninstall existing apps such as Firefox, Zen or ProtonUp-Qt; Quantix only adds ProtonPlus to its custom system Flatpak install list.
 
 ### Discord and Vencord
 
