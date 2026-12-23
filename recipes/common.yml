@@ -66,7 +66,7 @@ modules:
 
   - from-file: desktop.yml
 
-  - type: default-flatpaks
+  - type: default-flatpaks@v2
     configurations:
       - notify: false
         scope: system
@@ -80,10 +80,9 @@ modules:
           url: https://flathub.org/repo/flathub.flatpakrepo
         install:
           - com.vysp3r.ProtonPlus
-        remove:
-          - org.mozilla.firefox
-          - app.zen_browser.zen
-          - net.davidotek.pupgui2
+        # v2 intentionally has no automatic app-removal setting. Keep Firefox,
+        # Zen and ProtonUp-Qt out of Quantix's defaults, without uninstalling
+        # apps that users may have installed themselves.
 
   - type: systemd
     system:

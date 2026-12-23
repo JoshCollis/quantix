@@ -37,6 +37,23 @@ class BuildTests(unittest.TestCase):
             names.append(name)
         self.assertEqual(cleanup['strategy']['matrix']['package'], names)
 
+    def test_default_flatpaks_v2_configuration(self):
+        modules = load_yaml('recipes/common.yml')['modules']
+        flatpaks = [m for m in modules if m.get('type', '').startswith('default-flatpaks')]
+        self.assertEqual(len(flatpaks), 1)
+        self.assertEqual(flatpaks[0]['type'], 'default-flatpaks@v2')
+        configs = flatpaks[0]['configurations']
+        self.assertEqual(len(configs), 1)
+        config = configs[0]
+        # BlueBuild v2 rejects additional configuration properties, including
+        # the v1-only `remove` key that was previously ignored at runtime.
+        self.assertLessEqual(set(config), {'notify', 'scope', 'repo', 'install'})
+        self.assertEqual(config['scope'], 'system')
+        self.assertFalse(config['notify'])
+        self.assertEqual(config['repo']['name'], 'flathub')
+        self.assertEqual(config['repo']['url'], 'https://flathub.org/repo/flathub.flatpakrepo')
+        self.assertEqual(config['install'], ['com.vysp3r.ProtonPlus'])
+
     def test_inherited_terra_repositories_are_not_added_again(self):
         # Bazzite 45.20261104 installs terra-release{,-extras,-mesa} in
         # the common build path, including NVIDIA Open. Model DNF5's repo-ID

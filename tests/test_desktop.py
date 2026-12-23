@@ -70,10 +70,11 @@ assert.equal(created[0].widgets.length, 7);
         self.assertIn('brave-browser', dnf['install']['packages'])
         self.assertNotIn('discord', dnf['install']['packages'])
         self.assertTrue(any('install-discord.sh' in module.get('scripts', []) for module in modules))
-        flatpaks = next(module for module in modules if module.get('type') == 'default-flatpaks')
+        flatpaks = next(module for module in modules if module.get('type') == 'default-flatpaks@v2')
         config = flatpaks['configurations'][0]
         self.assertNotIn('app.zen_browser.zen', config['install'])
-        self.assertIn('app.zen_browser.zen', config['remove'])
+        # v2 never supported automatic uninstall; ensure we don't install Zen.
+        self.assertNotIn('remove', config)
         self.assertEqual(self.profile['settings']['kwinrc']['org.kde.kdecoration2']['ButtonsOnLeft'], 'XIA')
         self.assertEqual(self.profile['settings']['Kvantum/kvantum.kvconfig']['General']['theme'], 'Dracula')
 
